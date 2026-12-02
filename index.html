@@ -3107,9 +3107,11 @@
           const v2 = formatCompareAnswer(f, d2);
           if (v1 === '—' && v2 === '—') return;
 
-          const isOptionField = (f.type === 'radio' || f.type === 'likert' || f.type === 'checkbox' || f.type === 'need_row');
-          const isMatch = isOptionField && v1 !== '—' && v2 !== '—' && v1 === v2;
-          const isDiff = isOptionField && v1 !== '—' && v2 !== '—' && v1 !== v2;
+          const norm1 = v1.replace(/\s+/g, ' ').trim();
+          const norm2 = v2.replace(/\s+/g, ' ').trim();
+          const hasBoth = norm1 !== '—' && norm2 !== '—';
+          const isMatch = hasBoth && norm1 === norm2;
+          const isDiff = hasBoth && norm1 !== norm2;
 
           if (compareFilterMode === 'match' && !isMatch) return;
           if (compareFilterMode === 'diff' && !isDiff) return;
@@ -3185,7 +3187,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" data-compare-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${compareFilterMode === 'all' ? 'bg-brand-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">همه بخش‌ها</button>
-              <button type="button" data-compare-filter="diff" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${compareFilterMode === 'diff' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">فقط تفاوت‌های گزینه‌ای</button>
+              <button type="button" data-compare-filter="diff" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${compareFilterMode === 'diff' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}">تفاوت‌ها</button>
               <button type="button" data-compare-filter="match" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition ${compareFilterMode === 'match' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'}">فقط همسویی‌ها</button>
             </div>
 
